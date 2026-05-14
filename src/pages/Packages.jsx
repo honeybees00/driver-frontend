@@ -112,7 +112,7 @@ export default function Packages() {
   }
 
   function routeLabel(id) {
-    const r = routes.find((r) => r.route_id === id);
+    const r = routes.find((r) => String(r.route_id) === String(id));
     return r ? `#${r.route_id} — ${r.service_zone} (${r.date})` : `Route #${id}`;
   }
 
