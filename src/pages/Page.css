@@ -15,8 +15,21 @@
   border-radius: 10px;
   padding: 1.5rem;
   margin-bottom: 2rem;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
   border: 3px solid #6b6b6b;
+  box-shadow:
+    0 6px 24px rgba(0, 0, 0, 0.7),
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 -3px 0 #000 inset;
+}
+
+/* Route-colored card variant */
+.card.route-card {
+  border-color: var(--route-border, #6b6b6b);
+  box-shadow:
+    0 6px 24px rgba(0, 0, 0, 0.7),
+    0 0 12px var(--route-glow, transparent),
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 -3px 0 #000 inset;
 }
 
 .card h2 {
@@ -318,4 +331,111 @@
 .status-pill {
   font-size: 0.85rem;
   font-weight: 600;
+}
+
+/* Route cards grid */
+.route-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1.25rem;
+}
+
+.route-card-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.4rem;
+}
+
+.route-id-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.route-card-zone {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #f5dde5;
+  margin-bottom: 0.2rem;
+}
+
+.route-card-date {
+  font-size: 0.82rem;
+  color: #9a6878;
+  margin-bottom: 0.2rem;
+}
+
+.route-card-driver {
+  font-size: 0.82rem;
+  color: #c49aa5;
+  margin-bottom: 0.6rem;
+}
+
+.route-card-actions {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* Route color dot */
+.route-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 0.5rem;
+  flex-shrink: 0;
+  box-shadow: 0 0 5px var(--route-glow, transparent);
+}
+
+/* Ratings section */
+.ratings-section {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid #3a3a3a;
+}
+
+.ratings-section h3 {
+  font-size: 0.85rem;
+  color: #9a6878;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 0.75rem;
+}
+
+.ratings-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-bottom: 0.75rem;
+}
+
+.rating-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: #9a6878;
+}
+
+.rating-bar-wrap {
+  flex: 1;
+  background: #1a1a1e;
+  border-radius: 999px;
+  height: 6px;
+  overflow: hidden;
+}
+
+.rating-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--route-border, #c4a030);
+  transition: width 0.4s ease;
+}
+
+.my-rating-label {
+  font-size: 0.82rem;
+  color: #c49aa5;
+  margin-bottom: 0.35rem;
 }

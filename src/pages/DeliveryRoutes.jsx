@@ -1,6 +1,10 @@
+// © Christina Ortiz. All rights reserved.
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { routesApi, driversApi } from '../api/api';
+import { getRouteColor } from '../utils/routeColor';
+import { getRatingData } from '../utils/ratings';
+import { StarDisplay } from '../components/StarRating';
 import './Page.css';
 
 const emptyForm = { service_zone: '', date: '', driver_id: '' };
@@ -81,11 +85,7 @@ export default function DeliveryRoutes() {
 
   function startEdit(route) {
     setEditingId(route.route_id);
-    setForm({
-      service_zone: route.service_zone,
-      date: route.date,
-      driver_id: String(route.driver_id),
-    });
+    setForm({ service_zone: route.service_zone, date: route.date, driver_id: String(route.driver_id) });
     setErrors({});
     setApiError('');
   }
@@ -110,7 +110,7 @@ export default function DeliveryRoutes() {
 
   function driverName(id) {
     const d = drivers.find((d) => d.driver_id === id);
-    return d ? `${d.name}` : `Driver #${id}`;
+    return d ? d.name : `Driver #${id}`;
   }
 
   return (
@@ -124,23 +124,12 @@ export default function DeliveryRoutes() {
           <div className="form-row">
             <label>
               Service Zone <span className="required">*</span>
-              <input
-                type="text"
-                name="service_zone"
-                placeholder="e.g. North District"
-                value={form.service_zone}
-                onChange={handleChange}
-              />
+              <input type="text" name="service_zone" placeholder="e.g. North District" value={form.service_zone} onChange={handleChange} />
               {errors.service_zone && <span className="field-error">{errors.service_zone}</span>}
             </label>
             <label>
               Date <span className="required">*</span>
-              <input
-                type="date"
-                name="date"
-                value={form.date}
-                onChange={handleChange}
-              />
+              <input type="date" name="date" value={form.date} onChange={handleChange} />
               {errors.date && <span className="field-error">{errors.date}</span>}
             </label>
             <label>
@@ -148,9 +137,7 @@ export default function DeliveryRoutes() {
               <select name="driver_id" value={form.driver_id} onChange={handleChange}>
                 <option value="">— Select a driver —</option>
                 {drivers.map((d) => (
-                  <option key={d.driver_id} value={d.driver_id}>
-                    #{d.driver_id} — {d.name}
-                  </option>
+                  <option key={d.driver_id} value={d.driver_id}>#{d.driver_id} — {d.name}</option>
                 ))}
               </select>
               {errors.driver_id && <span className="field-error">{errors.driver_id}</span>}
@@ -172,32 +159,33 @@ export default function DeliveryRoutes() {
         {routes.length === 0 ? (
           <p className="empty">No routes found. Add one above.</p>
         ) : (
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th>ID</th>
-                <th>Service Zone</th>
-                <th>Date</th>
-                <th>Driver</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {routes.map((r) => (
-                <tr key={r.route_id} className={editingId === r.route_id ? 'editing' : ''}>
-                  <td>{r.route_id}</td>
-                  <td>{r.service_zone}</td>
-                  <td>{r.date}</td>
-                  <td>{driverName(r.driver_id)}</td>
-                  <td className="actions">
+          <div className="route-cards-grid">
+            {routes.map((r) => {
+              const color = getRouteColor(r.route_id);
+              const { avg, count } = getRatingData(r.route_id);
+              return (
+                <div
+                  key={r.route_id}
+                  className={`card route-card ${editingId === r.route_id ? 'editing' : ''}`}
+                  style={{ '--route-border': color.border, '--route-glow': color.glow }}
+                >
+                  <div className="route-card-header">
+                    <span className="route-dot" style={{ background: color.border, '--route-glow': color.glow }} />
+                    <span className="route-id-label" style={{ color: color.label }}>Route #{r.route_id}</span>
+                  </div>
+                  <div className="route-card-zone">{r.service_zone}</div>
+                  <div className="route-card-date">{r.date}</div>
+                  <div className="route-card-driver">{driverName(r.driver_id)}</div>
+                  <StarDisplay rating={avg} count={count} color={color.border} />
+                  <div className="route-card-actions">
                     <Link to={`/routes/${r.route_id}`} className="btn-view">View</Link>
                     <button className="btn-edit" onClick={() => startEdit(r)}>Edit</button>
                     <button className="btn-delete" onClick={() => handleDelete(r.route_id)}>Delete</button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         )}
       </section>
     </div>
