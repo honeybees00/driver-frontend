@@ -11,12 +11,12 @@
 }
 
 .card {
-  background: #1a0910;
+  background: #2a2a2e;
   border-radius: 10px;
   padding: 1.5rem;
   margin-bottom: 2rem;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
-  border: 3px solid #555555;
+  border: 3px solid #6b6b6b;
 }
 
 .card h2 {
@@ -50,7 +50,7 @@
   padding: 0.5rem 0.75rem;
   border-radius: 6px;
   border: 1px solid #3d1528;
-  background: #150710;
+  background: #222226;
   color: #f5dde5;
   font-size: 0.95rem;
   outline: none;
@@ -63,7 +63,7 @@
 }
 
 .form-row select option {
-  background: #150710;
+  background: #222226;
 }
 
 .form-actions {
@@ -119,12 +119,12 @@
 .data-table td {
   padding: 0.7rem 0.8rem;
   color: #f5dde5;
-  border-bottom: 1px solid #150710;
+  border-bottom: 1px solid #222226;
 }
 
 .data-table tr:last-child td { border-bottom: none; }
 
-.data-table tr.editing td { background: #200c14; }
+.data-table tr.editing td { background: #252529; }
 
 .badge {
   background: #3d1528;
@@ -177,7 +177,7 @@
 }
 
 .vehicle-card {
-  background: #150710;
+  background: #222226;
   border-radius: 8px;
   padding: 1rem;
   border: 1px solid #3d1528;
