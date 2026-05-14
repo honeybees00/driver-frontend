@@ -22,3 +22,19 @@ export const vehiclesApi = {
   update: (id, data) => request(`/vehicles/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
   remove: (id) => request(`/vehicles/${id}`, { method: 'DELETE' }),
 };
+
+export const routesApi = {
+  list: () => request('/routes'),
+  get: (id) => request(`/routes/${id}`),
+  create: (data) => request('/routes', { method: 'POST', body: JSON.stringify(data) }),
+  update: (id, data) => request(`/routes/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+  remove: (id) => request(`/routes/${id}`, { method: 'DELETE' }),
+  packages: (id) => request(`/routes/${id}/packages`),
+};
+
+export const packagesApi = {
+  list: () => request('/packages'),
+  create: (data) => request('/packages', { method: 'POST', body: JSON.stringify(data) }),
+  update: (id, data) => request(`/packages/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+  remove: (id) => request(`/packages/${id}`, { method: 'DELETE' }),
+};

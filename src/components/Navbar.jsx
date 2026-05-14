@@ -12,6 +12,12 @@ export default function Navbar() {
         <NavLink to="/vehicles" className={({ isActive }) => isActive ? 'active' : ''}>
           Vehicles
         </NavLink>
+        <NavLink to="/routes" className={({ isActive }) => isActive ? 'active' : ''}>
+          Routes
+        </NavLink>
+        <NavLink to="/packages" className={({ isActive }) => isActive ? 'active' : ''}>
+          Packages
+        </NavLink>
       </div>
     </nav>
   );
