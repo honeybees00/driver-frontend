@@ -6,21 +6,22 @@
 
 .page h1 {
   font-size: 1.8rem;
-  color: #cdd6f4;
+  color: #f5dde5;
   margin-bottom: 1.5rem;
 }
 
 .card {
-  background: #1e1e2e;
+  background: #1a0910;
   border-radius: 10px;
   padding: 1.5rem;
   margin-bottom: 1.5rem;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  border: 1px solid #2e0f1c;
 }
 
 .card h2 {
   font-size: 1.1rem;
-  color: #a6adc8;
+  color: #c49aa5;
   margin: 0 0 1rem;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -40,7 +41,7 @@
   flex: 1;
   min-width: 180px;
   font-size: 0.85rem;
-  color: #a6adc8;
+  color: #c49aa5;
   font-weight: 500;
 }
 
@@ -48,9 +49,9 @@
 .form-row select {
   padding: 0.5rem 0.75rem;
   border-radius: 6px;
-  border: 1px solid #313244;
-  background: #181825;
-  color: #cdd6f4;
+  border: 1px solid #3d1528;
+  background: #150710;
+  color: #f5dde5;
   font-size: 0.95rem;
   outline: none;
   transition: border-color 0.2s;
@@ -58,11 +59,11 @@
 
 .form-row input:focus,
 .form-row select:focus {
-  border-color: #89b4fa;
+  border-color: #c0395a;
 }
 
 .form-row select option {
-  background: #181825;
+  background: #150710;
 }
 
 .form-actions {
@@ -72,22 +73,8 @@
 }
 
 .btn-primary {
-  background: #89b4fa;
-  color: #1e1e2e;
-  border: none;
-  padding: 0.5rem 1.2rem;
-  border-radius: 6px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: opacity 0.2s;
-}
-
-.btn-primary:hover:not(:disabled) { opacity: 0.85; }
-.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
-
-.btn-secondary {
-  background: #313244;
-  color: #cdd6f4;
+  background: #9b2335;
+  color: #f5dde5;
   border: none;
   padding: 0.5rem 1.2rem;
   border-radius: 6px;
@@ -96,7 +83,21 @@
   transition: background 0.2s;
 }
 
-.btn-secondary:hover { background: #45475a; }
+.btn-primary:hover:not(:disabled) { background: #c0395a; }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-secondary {
+  background: #3d1528;
+  color: #f5dde5;
+  border: none;
+  padding: 0.5rem 1.2rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-secondary:hover { background: #5c2040; }
 
 /* Table */
 .data-table {
@@ -108,26 +109,26 @@
 .data-table th {
   text-align: left;
   padding: 0.6rem 0.8rem;
-  color: #6c7086;
+  color: #9a6878;
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  border-bottom: 1px solid #313244;
+  border-bottom: 1px solid #3d1528;
 }
 
 .data-table td {
   padding: 0.7rem 0.8rem;
-  color: #cdd6f4;
-  border-bottom: 1px solid #181825;
+  color: #f5dde5;
+  border-bottom: 1px solid #150710;
 }
 
 .data-table tr:last-child td { border-bottom: none; }
 
-.data-table tr.editing td { background: #181825; }
+.data-table tr.editing td { background: #200c14; }
 
 .badge {
-  background: #313244;
-  color: #89b4fa;
+  background: #3d1528;
+  color: #e8a0b4;
   padding: 0.2rem 0.6rem;
   border-radius: 999px;
   font-size: 0.8rem;
@@ -141,8 +142,8 @@
 }
 
 .btn-edit {
-  background: #313244;
-  color: #a6e3a1;
+  background: #3d1528;
+  color: #c8a0d4;
   border: none;
   padding: 0.3rem 0.7rem;
   border-radius: 5px;
@@ -152,11 +153,11 @@
   transition: background 0.2s;
 }
 
-.btn-edit:hover { background: #45475a; }
+.btn-edit:hover { background: #5c2040; }
 
 .btn-delete {
-  background: #313244;
-  color: #f38ba8;
+  background: #3d1528;
+  color: #e05c7a;
   border: none;
   padding: 0.3rem 0.7rem;
   border-radius: 5px;
@@ -166,7 +167,7 @@
   transition: background 0.2s;
 }
 
-.btn-delete:hover { background: #45475a; }
+.btn-delete:hover { background: #5c2040; }
 
 /* Vehicle grid */
 .vehicle-grid {
@@ -176,41 +177,41 @@
 }
 
 .vehicle-card {
-  background: #181825;
+  background: #150710;
   border-radius: 8px;
   padding: 1rem;
-  border: 1px solid #313244;
+  border: 1px solid #3d1528;
   transition: border-color 0.2s;
 }
 
 .vehicle-card.editing {
-  border-color: #89b4fa;
+  border-color: #c0395a;
 }
 
 .vehicle-plate {
   font-size: 1.1rem;
   font-weight: 700;
-  color: #89b4fa;
+  color: #e8a0b4;
   letter-spacing: 1px;
   margin-bottom: 0.25rem;
 }
 
 .vehicle-model {
-  color: #a6adc8;
+  color: #c49aa5;
   font-size: 0.9rem;
   margin-bottom: 0.25rem;
 }
 
 .vehicle-driver {
-  color: #6c7086;
+  color: #9a6878;
   font-size: 0.8rem;
   margin-bottom: 0.75rem;
 }
 
 /* Misc */
 .error {
-  color: #f38ba8;
-  background: rgba(243, 139, 168, 0.1);
+  color: #e05c7a;
+  background: rgba(224, 92, 122, 0.1);
   border-radius: 6px;
   padding: 0.5rem 0.75rem;
   margin-bottom: 0.75rem;
@@ -218,25 +219,25 @@
 }
 
 .empty {
-  color: #6c7086;
+  color: #9a6878;
   font-size: 0.9rem;
 }
 
 /* Validation */
 .required {
-  color: #f38ba8;
+  color: #e05c7a;
 }
 
 .field-error {
-  color: #f38ba8;
+  color: #e05c7a;
   font-size: 0.78rem;
   margin-top: 0.2rem;
 }
 
 /* View button (route table) */
 .btn-view {
-  background: #313244;
-  color: #89b4fa;
+  background: #3d1528;
+  color: #e8a0b4;
   border: none;
   padding: 0.3rem 0.7rem;
   border-radius: 5px;
@@ -248,7 +249,7 @@
   display: inline-block;
 }
 
-.btn-view:hover { background: #45475a; color: #89b4fa; }
+.btn-view:hover { background: #5c2040; color: #e8a0b4; }
 
 /* Status badges */
 .status-badge {
@@ -258,10 +259,10 @@
   font-weight: 600;
 }
 
-.status-pending    { background: rgba(249,226,175,0.15); color: #f9e2af; }
-.status-in-transit { background: rgba(137,180,250,0.15); color: #89b4fa; }
-.status-delivered  { background: rgba(166,227,161,0.15); color: #a6e3a1; }
-.status-failed     { background: rgba(243,139,168,0.15); color: #f38ba8; }
+.status-pending    { background: rgba(192, 57, 90, 0.15);  color: #e8a0b4; }
+.status-in-transit { background: rgba(139, 58, 154, 0.15); color: #c8a0d4; }
+.status-delivered  { background: rgba(155, 35, 53, 0.2);   color: #f5dde5; }
+.status-failed     { background: rgba(224, 92, 122, 0.15); color: #e05c7a; }
 
 /* Route Details */
 .detail-header {
@@ -270,14 +271,14 @@
 
 .back-link {
   display: inline-block;
-  color: #a6adc8;
+  color: #c49aa5;
   text-decoration: none;
   font-size: 0.9rem;
   margin-bottom: 0.5rem;
   transition: color 0.2s;
 }
 
-.back-link:hover { color: #89b4fa; }
+.back-link:hover { color: #e8a0b4; }
 
 .info-grid {
   display: flex;
@@ -296,20 +297,20 @@
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  color: #6c7086;
+  color: #9a6878;
 }
 
 .info-value {
   font-size: 1.1rem;
   font-weight: 600;
-  color: #cdd6f4;
+  color: #f5dde5;
 }
 
 .status-summary {
   display: flex;
   gap: 1rem;
   flex-wrap: wrap;
-  border-top: 1px solid #313244;
+  border-top: 1px solid #3d1528;
   padding-top: 0.75rem;
   margin-top: 0.5rem;
 }

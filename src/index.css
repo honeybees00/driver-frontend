@@ -3,9 +3,9 @@
   line-height: 1.5;
   font-weight: 400;
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  color-scheme: dark;
+  color: #f5dde5;
+  background-color: #0f0509;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -15,18 +15,18 @@
 
 a {
   font-weight: 500;
-  color: #646cff;
+  color: #c0395a;
   text-decoration: inherit;
 }
 a:hover {
-  color: #535bf2;
+  color: #d95070;
 }
 
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background-color: #11111b;
+  background-color: #0f0509;
   overflow-x: hidden;
 }
 
@@ -36,24 +36,26 @@ body::after {
   position: fixed;
   border-radius: 50%;
   filter: blur(80px);
-  opacity: 0.18;
+  opacity: 0.22;
   pointer-events: none;
   z-index: 0;
 }
 
+/* Burgundy blob — top left */
 body::before {
   width: 600px;
   height: 600px;
-  background: radial-gradient(circle, #89b4fa, #6c7086 60%, transparent 100%);
+  background: radial-gradient(circle, #9b2335, #4a0e18 60%, transparent 100%);
   top: -150px;
   left: -150px;
   animation: blob-drift-a 18s ease-in-out infinite alternate;
 }
 
+/* Plum blob — bottom right */
 body::after {
   width: 500px;
   height: 500px;
-  background: radial-gradient(circle, #cba6f7, #313244 60%, transparent 100%);
+  background: radial-gradient(circle, #8b3a9a, #3a0f45 60%, transparent 100%);
   bottom: -100px;
   right: -100px;
   animation: blob-drift-b 22s ease-in-out infinite alternate;
@@ -90,27 +92,14 @@ button {
   font-size: 1em;
   font-weight: 500;
   font-family: inherit;
-  background-color: #1a1a1a;
+  background-color: #1a0910;
   cursor: pointer;
   transition: border-color 0.25s;
 }
 button:hover {
-  border-color: #646cff;
+  border-color: #c0395a;
 }
 button:focus,
 button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
 }
