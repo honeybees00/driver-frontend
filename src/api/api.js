@@ -14,9 +14,9 @@
  * © Christina Ortiz. All rights reserved.
  */
 
-// Base URL is read from the .env file (VITE_API_URL).
-// Falls back to localhost:5000 if the variable is not set.
-const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+// Empty string = relative URLs so Vite proxy handles dev and Flask same-origin handles prod.
+// Set VITE_API_URL in .env only if the API is on a completely different domain.
+const BASE_URL = import.meta.env.VITE_API_URL || '';
 
 /**
  * request() — shared fetch helper.
