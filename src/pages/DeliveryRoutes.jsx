@@ -1,26 +1,31 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { routesApi } from '../api/api';
+import { routesApi, driversApi } from '../api/api';
 import './Page.css';
 
-const emptyForm = { service_zone: '', date: '' };
+const emptyForm = { service_zone: '', date: '', driver_id: '' };
 
 function validate(form) {
   const errors = {};
   if (!form.service_zone.trim()) errors.service_zone = 'Service zone is required.';
   if (!form.date) errors.date = 'Date is required.';
+  if (!form.driver_id) errors.driver_id = 'Driver is required (foreign key cannot be null).';
   return errors;
 }
 
 export default function DeliveryRoutes() {
   const [routes, setRoutes] = useState([]);
+  const [drivers, setDrivers] = useState([]);
   const [form, setForm] = useState(emptyForm);
   const [errors, setErrors] = useState({});
   const [editingId, setEditingId] = useState(null);
   const [apiError, setApiError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => { fetchRoutes(); }, []);
+  useEffect(() => {
+    fetchRoutes();
+    fetchDrivers();
+  }, []);
 
   async function fetchRoutes() {
     try {
@@ -28,6 +33,15 @@ export default function DeliveryRoutes() {
       setRoutes(data);
     } catch {
       setApiError('Failed to load routes.');
+    }
+  }
+
+  async function fetchDrivers() {
+    try {
+      const data = await driversApi.list();
+      setDrivers(data);
+    } catch {
+      setApiError('Failed to load drivers for dropdown.');
     }
   }
 
@@ -40,17 +54,19 @@ export default function DeliveryRoutes() {
   async function handleSubmit(e) {
     e.preventDefault();
     const validationErrors = validate(form);
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
-      return;
-    }
+    if (Object.keys(validationErrors).length > 0) { setErrors(validationErrors); return; }
     setLoading(true);
     setApiError('');
+    const payload = {
+      service_zone: form.service_zone.trim(),
+      date: form.date,
+      driver_id: Number(form.driver_id),
+    };
     try {
       if (editingId !== null) {
-        await routesApi.update(editingId, form);
+        await routesApi.update(editingId, payload);
       } else {
-        await routesApi.create(form);
+        await routesApi.create(payload);
       }
       setForm(emptyForm);
       setErrors({});
@@ -64,8 +80,12 @@ export default function DeliveryRoutes() {
   }
 
   function startEdit(route) {
-    setEditingId(route.id);
-    setForm({ service_zone: route.service_zone, date: route.date });
+    setEditingId(route.route_id);
+    setForm({
+      service_zone: route.service_zone,
+      date: route.date,
+      driver_id: String(route.driver_id),
+    });
     setErrors({});
     setApiError('');
   }
@@ -86,6 +106,11 @@ export default function DeliveryRoutes() {
     } catch {
       setApiError('Failed to delete route.');
     }
+  }
+
+  function driverName(id) {
+    const d = drivers.find((d) => d.driver_id === id);
+    return d ? `${d.name}` : `Driver #${id}`;
   }
 
   return (
@@ -118,15 +143,25 @@ export default function DeliveryRoutes() {
               />
               {errors.date && <span className="field-error">{errors.date}</span>}
             </label>
+            <label>
+              Driver <span className="required">*</span>
+              <select name="driver_id" value={form.driver_id} onChange={handleChange}>
+                <option value="">— Select a driver —</option>
+                {drivers.map((d) => (
+                  <option key={d.driver_id} value={d.driver_id}>
+                    #{d.driver_id} — {d.name}
+                  </option>
+                ))}
+              </select>
+              {errors.driver_id && <span className="field-error">{errors.driver_id}</span>}
+            </label>
           </div>
           <div className="form-actions">
             <button type="submit" className="btn-primary" disabled={loading}>
               {loading ? 'Saving…' : editingId !== null ? 'Update Route' : 'Add Route'}
             </button>
             {editingId !== null && (
-              <button type="button" className="btn-secondary" onClick={cancelEdit}>
-                Cancel
-              </button>
+              <button type="button" className="btn-secondary" onClick={cancelEdit}>Cancel</button>
             )}
           </div>
         </form>
@@ -143,19 +178,21 @@ export default function DeliveryRoutes() {
                 <th>ID</th>
                 <th>Service Zone</th>
                 <th>Date</th>
+                <th>Driver</th>
                 <th>Actions</th>
               </tr>
             </thead>
             <tbody>
               {routes.map((r) => (
-                <tr key={r.id} className={editingId === r.id ? 'editing' : ''}>
-                  <td>{r.id}</td>
+                <tr key={r.route_id} className={editingId === r.route_id ? 'editing' : ''}>
+                  <td>{r.route_id}</td>
                   <td>{r.service_zone}</td>
                   <td>{r.date}</td>
+                  <td>{driverName(r.driver_id)}</td>
                   <td className="actions">
-                    <Link to={`/routes/${r.id}`} className="btn-view">View</Link>
+                    <Link to={`/routes/${r.route_id}`} className="btn-view">View</Link>
                     <button className="btn-edit" onClick={() => startEdit(r)}>Edit</button>
-                    <button className="btn-delete" onClick={() => handleDelete(r.id)}>Delete</button>
+                    <button className="btn-delete" onClick={() => handleDelete(r.route_id)}>Delete</button>
                   </td>
                 </tr>
               ))}

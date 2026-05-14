@@ -10,31 +10,41 @@ async function request(path, options = {}) {
 }
 
 export const driversApi = {
-  list: () => request('/drivers'),
-  create: (data) => request('/drivers', { method: 'POST', body: JSON.stringify(data) }),
-  update: (id, data) => request(`/drivers/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
-  remove: (id) => request(`/drivers/${id}`, { method: 'DELETE' }),
+  list: () => request('/driver/'),
+  create: (data) => request('/driver/', { method: 'POST', body: JSON.stringify(data) }),
+  update: (id, data) => request(`/driver/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+  remove: (id) => request(`/driver/${id}`, { method: 'DELETE' }),
 };
 
 export const vehiclesApi = {
-  list: () => request('/vehicles'),
-  create: (data) => request('/vehicles', { method: 'POST', body: JSON.stringify(data) }),
-  update: (id, data) => request(`/vehicles/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
-  remove: (id) => request(`/vehicles/${id}`, { method: 'DELETE' }),
+  list: () => request('/vehicle/'),
+  create: (data) => request('/vehicle/', { method: 'POST', body: JSON.stringify(data) }),
+  update: (id, data) => request(`/vehicle/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+  remove: (id) => request(`/vehicle/${id}`, { method: 'DELETE' }),
 };
 
 export const routesApi = {
-  list: () => request('/routes'),
-  get: (id) => request(`/routes/${id}`),
-  create: (data) => request('/routes', { method: 'POST', body: JSON.stringify(data) }),
+  list: () => request('/routes/'),
+  // No GET /routes/:id endpoint — fetch all and find by id
+  get: async (id) => {
+    const all = await request('/routes/');
+    const found = all.find((r) => String(r.route_id) === String(id));
+    if (!found) throw new Error('Route not found');
+    return found;
+  },
+  create: (data) => request('/routes/', { method: 'POST', body: JSON.stringify(data) }),
   update: (id, data) => request(`/routes/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
   remove: (id) => request(`/routes/${id}`, { method: 'DELETE' }),
-  packages: (id) => request(`/routes/${id}/packages`),
+  // No /routes/:id/packages endpoint — fetch all packages and filter client-side
+  packages: async (id) => {
+    const all = await request('/packages/');
+    return all.filter((p) => String(p.route_id) === String(id));
+  },
 };
 
 export const packagesApi = {
-  list: () => request('/packages'),
-  create: (data) => request('/packages', { method: 'POST', body: JSON.stringify(data) }),
+  list: () => request('/packages/'),
+  create: (data) => request('/packages/', { method: 'POST', body: JSON.stringify(data) }),
   update: (id, data) => request(`/packages/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
   remove: (id) => request(`/packages/${id}`, { method: 'DELETE' }),
 };

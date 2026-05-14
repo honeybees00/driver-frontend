@@ -3,13 +3,6 @@ import { useParams, Link } from 'react-router-dom';
 import { routesApi } from '../api/api';
 import './Page.css';
 
-const STATUS_COLOR = {
-  'pending': '#f9e2af',
-  'in-transit': '#89b4fa',
-  'delivered': '#a6e3a1',
-  'failed': '#f38ba8',
-};
-
 export default function RouteDetails() {
   const { id } = useParams();
   const [route, setRoute] = useState(null);
@@ -26,6 +19,7 @@ export default function RouteDetails() {
     setLoading(true);
     setError('');
     try {
+      // routesApi.get filters from full list; routesApi.packages filters /packages/ by route_id
       const [routeData, pkgData] = await Promise.all([
         routesApi.get(id),
         routesApi.packages(id),
@@ -43,17 +37,13 @@ export default function RouteDetails() {
   if (error) return <div className="page"><p className="error">{error}</p></div>;
   if (!route) return null;
 
-  const statusCounts = packages.reduce((acc, p) => {
-    const key = p.status || 'Unknown';
-    acc[key] = (acc[key] || 0) + 1;
-    return acc;
-  }, {});
+  const totalWeight = packages.reduce((sum, p) => sum + (p.weight || 0), 0);
 
   return (
     <div className="page">
       <div className="detail-header">
         <Link to="/routes" className="back-link">← Back to Routes</Link>
-        <h1>Route #{route.id}</h1>
+        <h1>Route #{route.route_id}</h1>
       </div>
 
       <section className="card">
@@ -68,24 +58,18 @@ export default function RouteDetails() {
             <span className="info-value">{route.date}</span>
           </div>
           <div className="info-item">
+            <span className="info-label">Driver ID</span>
+            <span className="info-value">#{route.driver_id}</span>
+          </div>
+          <div className="info-item">
             <span className="info-label">Total Packages</span>
             <span className="info-value">{packages.length}</span>
           </div>
-        </div>
-
-        {packages.length > 0 && (
-          <div className="status-summary">
-            {Object.entries(statusCounts).map(([status, count]) => (
-              <span
-                key={status}
-                className="status-pill"
-                style={{ color: STATUS_COLOR[status.toLowerCase().replace(' ', '-')] || '#cdd6f4' }}
-              >
-                {status}: {count}
-              </span>
-            ))}
+          <div className="info-item">
+            <span className="info-label">Total Weight</span>
+            <span className="info-value">{totalWeight} kg</span>
           </div>
-        )}
+        </div>
       </section>
 
       <section className="card">
@@ -99,22 +83,14 @@ export default function RouteDetails() {
                 <th>ID</th>
                 <th>Description</th>
                 <th>Weight</th>
-                <th>Status</th>
               </tr>
             </thead>
             <tbody>
               {packages.map((p) => (
-                <tr key={p.id}>
-                  <td>{p.id}</td>
+                <tr key={p.package_id}>
+                  <td>{p.package_id}</td>
                   <td>{p.description}</td>
-                  <td>{p.weight != null ? `${p.weight} kg` : '—'}</td>
-                  <td>
-                    <span
-                      className={`status-badge status-${p.status?.toLowerCase().replace(' ', '-')}`}
-                    >
-                      {p.status}
-                    </span>
-                  </td>
+                  <td>{p.weight} kg</td>
                 </tr>
               ))}
             </tbody>
